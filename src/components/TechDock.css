@@ -1,0 +1,63 @@
+.dock {
+  margin-top: clamp(28px, 3.2vw, 44px);
+}
+
+.dock__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(6px, 0.9vw, 12px);
+}
+
+.dock__slot {
+  flex: none;
+}
+
+.dock__tile {
+  --size: clamp(42px, 4.4vw, 64px);
+
+  display: grid;
+  place-items: center;
+  width: var(--size);
+  height: var(--size);
+  border: 1px solid var(--border);
+  border-radius: 30%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.025));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 12px 26px -14px rgba(0, 0, 0, 0.8);
+  transition:
+    border-color 0.25s ease,
+    transform 0.25s var(--ease-out),
+    box-shadow 0.25s ease;
+  will-change: transform, opacity;
+}
+
+.dock__tile img {
+  width: calc(var(--size) * 0.46);
+  height: calc(var(--size) * 0.46);
+  pointer-events: none;
+  user-select: none;
+}
+
+.dock__tile:hover {
+  border-color: color-mix(in srgb, var(--tint) 55%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 14px 32px -14px color-mix(in srgb, var(--tint) 65%, transparent);
+  transform: translateY(-3px);
+}
+
+/* Tablet retrato (768–900px): ícones das linguagens maiores. */
+@media (min-width: 768px) and (max-width: 900px) {
+  .dock {
+    margin-top: clamp(18px, 2.4vh, 28px);
+  }
+
+  .dock__row {
+    gap: clamp(8px, 1.2vw, 12px);
+  }
+
+  .dock__tile {
+    --size: clamp(58px, 7.6vw, 68px);
+  }
+}

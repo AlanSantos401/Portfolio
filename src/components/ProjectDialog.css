@@ -1,0 +1,747 @@
+body.dialog-aberto {
+  overflow: hidden;
+}
+
+/* ---------- Wrapper em tela cheia (fica abaixo do header, z-index 60) ---------- */
+
+.project-dialog {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  width: 100%;
+  max-width: none;
+  height: 100vh;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: calc(var(--header-h) + clamp(8px, 1.4vh, 14px)) clamp(12px, 2vw, 28px)
+    clamp(12px, 1.8vh, 20px);
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  overflow: visible;
+}
+
+.project-dialog[open] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* O dim/blur fica no .project-dialog__backdrop; evita escurecer duas vezes. */
+.project-dialog::backdrop {
+  background: transparent;
+}
+
+.project-dialog__backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: rgba(4, 4, 9, 0.74);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  animation: projectBackdropIn 0.3s ease both;
+}
+
+
+@keyframes projectBackdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ---------- Painel do projeto (~70-78% da tela) ---------- */
+
+.project-dialog__panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: min(1380px, 80vw);
+  max-width: 100%;
+  height: 85vh;
+  max-height: 100%;
+  padding: clamp(16px, 1.5vw, 22px) clamp(18px, 1.9vw, 28px) clamp(18px, 1.7vw, 24px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 26px;
+  background:
+    radial-gradient(110% 85% at 100% 0%, rgba(120, 110, 235, 0.16), transparent 55%),
+    radial-gradient(80% 70% at 0% 100%, rgba(90, 100, 220, 0.1), transparent 60%),
+    linear-gradient(180deg, #0d0d19, #08080f);
+  box-shadow:
+    0 60px 140px -40px rgba(0, 0, 0, 0.95),
+    0 0 0 1px rgba(160, 150, 255, 0.06),
+    0 0 90px -30px rgba(120, 110, 235, 0.32);
+  overflow: hidden;
+  animation: projectDialogIn 0.38s var(--ease-out) both;
+}
+
+
+@keyframes projectDialogIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- Barra superior ---------- */
+
+.project-dialog__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex: none;
+  margin-top: 8px;
+  margin-bottom: clamp(12px, 3vh, 30px);
+}
+
+.project-dialog__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-dim);
+  transition:
+    color 0.2s ease,
+    gap 0.25s var(--ease-out),
+    border-color 0.2s ease;
+}
+
+.project-dialog__back:hover {
+  gap: 11px;
+  color: var(--text);
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+.project-dialog__close {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--border-strong);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--text);
+  transition:
+    background 0.2s ease,
+    transform 0.25s var(--ease-out);
+}
+
+.project-dialog__close:hover {
+  background: var(--accent-soft);
+  transform: rotate(90deg);
+}
+
+/* ---------- Área do conteúdo ---------- */
+
+.project-dialog__scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  margin-top: 8px;
+  overscroll-behavior: contain;
+  padding-right: 4px;
+  /* Sem barra de rolagem visível (o scroll continua funcionando pelo wheel/touch). */
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.project-dialog__scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.project-dialog__main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr);
+  gap: clamp(24px, 2.6vw, 44px);
+  align-items: start;
+}
+
+/* ---------- Coluna esquerda: galeria de imagens ---------- */
+
+.project-dialog__gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.project-dialog__stage {
+  position: relative;
+  aspect-ratio: 16 / 9.4;
+  border: 1px solid var(--border-strong);
+  border-radius: 16px;
+  background: #0a0a13;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 30px 60px -40px rgba(0, 0, 0, 0.9);
+  overflow: hidden;
+}
+
+
+.project-dialog__stage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.project-dialog__stage::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 28%;
+  background: linear-gradient(180deg, transparent, rgba(5, 5, 12, 0.5));
+  pointer-events: none;
+}
+
+.project-dialog__badge {
+  position: absolute;
+  left: 14px;
+  top: 14px;
+  z-index: 1;
+  padding: 6px 11px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  background: rgba(8, 8, 14, 0.74);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-size: 11px;
+  font-weight: 600;
+  color: #f4f1ff;
+}
+
+.project-dialog__thumbs {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.project-dialog__nav {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--border-strong);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--text);
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s var(--ease-out);
+}
+
+.project-dialog__nav:hover {
+  background: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+  transform: translateY(-1px);
+}
+
+.project-dialog__thumb-list {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  margin-top: 15px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.project-dialog__thumb {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #0b0b13;
+  overflow: hidden;
+  opacity: 0.55;
+  transition:
+    opacity 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.25s ease,
+    transform 0.2s var(--ease-out);
+}
+
+.project-dialog__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.project-dialog__thumb:hover {
+  opacity: 0.85;
+  transform: translateY(-1px);
+}
+
+.project-dialog__thumb.is-active {
+  opacity: 1;
+  border-color: color-mix(in srgb, var(--accent) 70%, transparent);
+  box-shadow:
+    0 0 0 2px color-mix(in srgb, var(--accent) 22%, transparent),
+    0 0 26px -10px var(--accent);
+}
+
+/* ---------- 3ª div: rodapé (informações rápidas + ações) ---------- */
+
+.project-dialog__footer {
+  display: flex;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  margin-top: clamp(12px, 2.2vh, 22px);
+  padding-top: clamp(14px, 2.2vh, 22px);
+  margin-bottom: 8px;
+
+}
+
+.project-dialog__meta {
+  border-top: 1px solid var(--border);
+  display: flex;
+  padding-top: 8px;
+  margin: 0 10px;
+  justify-content: space-between;
+  width: 100%;
+  flex-wrap: nowrap;
+  align-items: center;
+}
+
+.project-dialog__meta-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 clamp(14px, 1.5vw, 24px);
+  border-left: 1px solid var(--border);
+}
+
+.project-dialog__meta-item:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.project-dialog__meta-item svg {
+  flex: none;
+  color: var(--accent);
+}
+
+.project-dialog__meta-item small {
+  display: block;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.project-dialog__meta-item span {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--text);
+}
+
+/* ---------- Coluna direita: informações do projeto ---------- */
+
+.project-dialog__body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.project-dialog__platforms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.project-dialog__platform {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--text);
+}
+
+.project-dialog__platform svg {
+  color: var(--accent);
+}
+
+.project-dialog__title {
+  margin-top: clamp(10px, 1.4vh, 16px);
+  font-family: var(--font-display);
+  font-size: clamp(24px, 2.2vw, 36px);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  background: var(--title-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.project-dialog__subtitle {
+  margin-top: 8px;
+  font-size: clamp(12.5px, 0.9vw, 14.5px);
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--text-dim);
+}
+
+.project-dialog__desc {
+  margin-top: 16px;
+  font-size: clamp(12px, 0.8vw, 13.5px);
+  line-height: 1.72;
+  color: var(--text-dim);
+}
+
+.project-dialog__section {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: clamp(12px, 3vh, 34px);
+  font-family: var(--font-display);
+  font-size: clamp(13px, 0.9vw, 14.5px);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+.project-dialog__section svg {
+  flex: none;
+  color: var(--accent);
+}
+
+/* Tecnologias */
+
+.project-dialog__chips {
+  display: grid;
+  gap: 6px;
+  margin-top: 11px;
+}
+
+.project-dialog__chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.tech-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px 4px 6px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.065), rgba(255, 255, 255, 0.02));
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.3;
+  white-space: nowrap;
+  color: var(--text);
+  animation: techChipIn 0.45s var(--ease-out) both;
+}
+
+@keyframes techChipIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tech-chip {
+    animation: none;
+  }
+}
+
+.project-dialog__chips .tech-chip:not(:has(.tech-chip__icon)) {
+  padding-left: 9px;
+}
+
+.tech-chip__icon {
+  display: grid;
+  place-items: center;
+  width: 17px;
+  height: 17px;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #1a1a26, #0d0d14);
+}
+
+.tech-chip__icon img {
+  width: 11px;
+  height: 11px;
+  object-fit: contain;
+}
+
+
+
+/* Funcionalidades */
+
+.project-dialog__features {
+  display: grid;
+  gap: 9px;
+  margin-top: 11px;
+}
+
+.project-dialog__features li {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: clamp(12px, 0.82vw, 13px);
+  line-height: 1.5;
+  color: var(--text-dim);
+}
+
+.project-dialog__features svg {
+  flex: none;
+  margin-top: 0.2em;
+  color: #6fe39a;
+}
+
+/* Ações */
+
+.project-dialog__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.project-dialog__actions .btn {
+  padding: 10px 16px;
+  font-size: 12.5px;
+}
+
+/* ---------- Responsivo ---------- */
+
+@media (max-width: 1180px) {
+  .project-dialog__panel {
+    width: min(1380px, 86vw);
+  }
+}
+
+@media (max-width: 900px) {
+  .project-dialog {
+    overflow-y: auto;
+  }
+
+  .project-dialog[open] {
+    align-items: flex-start;
+  }
+
+  .project-dialog__panel {
+    width: 100%;
+    max-height: none;
+    margin: auto 0;
+    border-radius: 22px;
+  }
+
+  .project-dialog__main {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+
+  .project-dialog__stage {
+    aspect-ratio: 16 / 10;
+  }
+}
+
+@media (max-width: 560px) {
+  .project-dialog {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .project-dialog__panel {
+    padding: 14px 14px 18px;
+  }
+
+  .project-dialog__back span {
+    font-size: 0;
+  }
+
+  .project-dialog__back span::after {
+    content: 'Voltar';
+    font-size: 13px;
+  }
+
+  .project-dialog__thumbs {
+    gap: 6px;
+  }
+
+  .project-dialog__thumb-list {
+    gap: 6px;
+  }
+
+  .project-dialog__nav {
+    width: 32px;
+    height: 32px;
+  }
+
+  .project-dialog__footer {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .project-dialog__meta-item {
+    flex: 1 1 46%;
+    padding: 8px 0 8px 12px;
+    border-left: 0;
+  }
+
+  .project-dialog__meta-item:first-child {
+    padding-left: 0;
+  }
+
+  .project-dialog__actions {
+    justify-content: stretch;
+  }
+
+  .project-dialog__actions .btn {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+}
+
+/* Telas mais baixas: compacta mantendo os espaçamentos proporcionais */
+@media (max-height: 760px) and (min-width: 901px) {
+  .project-dialog__panel {
+    padding-top: 12px;
+    padding-bottom: 14px;
+  }
+
+  .project-dialog__top {
+    margin-bottom: 10px;
+  }
+
+  .project-dialog__close {
+    width: 32px;
+    height: 32px;
+  }
+
+  .project-dialog__back {
+    padding: 6px 12px;
+  }
+
+  .project-dialog__gallery {
+    gap: 10px;
+  }
+
+  .project-dialog__stage {
+    aspect-ratio: 16 / 8.8;
+  }
+
+  .project-dialog__thumbs {
+    gap: 8px;
+  }
+
+  .project-dialog__nav {
+    width: 30px;
+    height: 30px;
+  }
+
+  .project-dialog__thumb-list {
+    gap: 8px;
+  }
+
+  .project-dialog__footer {
+    margin-top: 8px;
+    padding-top: 10px;
+    gap: 10px 18px;
+  }
+
+  .project-dialog__title {
+    margin-top: 8px;
+    font-size: clamp(22px, 2vw, 30px);
+  }
+
+  .project-dialog__subtitle {
+    margin-top: 6px;
+  }
+
+  .project-dialog__desc {
+    margin-top: 12px;
+    line-height: 1.6;
+  }
+
+  .project-dialog__section {
+    margin-top: 25px;
+  }
+
+  .project-dialog__chips {
+    margin-top: 8px;
+    gap: 6px;
+  }
+
+  .tech-chip {
+    padding: 5px 10px 5px 7px;
+  }
+
+  .tech-chip__icon {
+    width: 18px;
+    height: 18px;
+  }
+
+  .project-dialog__features {
+    margin-top: 8px;
+    gap: 7px;
+  }
+
+  .project-dialog__actions {
+    gap: 8px;
+  }
+
+  .project-dialog__actions .btn {
+    padding: 8px 13px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 1340px) {
+  /* Em larguras menores as fileiras viram um fluxo único para não sobrar chip solto. */
+  .project-dialog__chips {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .project-dialog__chip-row {
+    display: contents;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-dialog__panel,
+  .project-dialog__backdrop {
+    animation: none;
+  }
+}

@@ -1,0 +1,62 @@
+:root {
+  color-scheme: dark;
+
+  /* Superfícies */
+  --bg: #05050a;
+  --bg-elev: #0a0a12;
+  --surface: rgba(255, 255, 255, 0.035);
+  --surface-hover: rgba(255, 255, 255, 0.07);
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.15);
+
+  /* Texto */
+  --text: #f2f2f7;
+  --text-dim: #a5a5b8;
+  --text-faint: #6f6f84;
+
+  /* Marca */
+  --accent: #b9b2f7;
+  --accent-strong: #8d84ea;
+  --accent-ink: #14121f;
+  --accent-soft: rgba(185, 178, 247, 0.14);
+
+  /* Efeitos */
+  --title-grad: linear-gradient(180deg, #ffffff 8%, #dad5f4 58%, #b4acdf 100%);
+  --brand-grad: linear-gradient(160deg, #ffffff 0%, #dcd8f2 45%, #9d95cb 100%);
+  --grid-line: rgba(255, 255, 255, 0.05);
+  --stroke: rgba(255, 255, 255, 0.06);
+  --dot: rgba(255, 255, 255, 0.22);
+  --vignette: rgba(0, 0, 0, 0.68);
+  --noise-opacity: 0.035;
+  --scrim: rgba(5, 5, 10, 0.75);
+
+  /* Tipografia */
+  --font-display: 'Sora', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  --font-body: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+
+  /* Layout */
+  --header-h: 68px;
+  --page-max: 1480px;
+  --gutter: clamp(18px, 3.2vw, 48px);
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 26px;
+  --radius-pill: 999px;
+
+  /* Movimento */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (max-width: 900px) {
+  :root {
+    --header-h: 56px;
+  }
+}
+
+/* Tablet retrato (768–900px): mais respiro lateral para o conteúdo não colar nas bordas. */
+@media (min-width: 768px) and (max-width: 900px) {
+  :root {
+    --gutter: clamp(36px, 5.6vw, 54px);
+  }
+}

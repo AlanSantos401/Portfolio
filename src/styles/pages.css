@@ -1,0 +1,93 @@
+/* ---------- Seção de página inteira (uma abaixo da outra) ---------- */
+
+.page {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: calc(var(--header-h) + clamp(18px, 3.4vh, 40px)) 0 clamp(26px, 4.6vh, 46px);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.page__inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+/* ---------- Cabeçalho editorial (eyebrow + título + lead) ---------- */
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--accent);
+}
+
+.eyebrow::before {
+  content: '';
+  width: 26px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.8;
+}
+
+.page-title {
+  margin-top: 12px;
+  font-family: var(--font-display);
+  font-size: clamp(30px, 3.5vw, 50px);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  color: var(--text);
+  text-wrap: balance;
+}
+
+.page-title span {
+  background: linear-gradient(100deg, #e6e2ff 0%, #b9b2f7 55%, #8d84ea 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.page-lead {
+  margin-top: 12px;
+  max-width: 62ch;
+  font-size: clamp(14.5px, 1vw, 16px);
+  line-height: 1.6;
+  color: var(--text-dim);
+}
+
+/* ---------- Entrada suave ---------- */
+
+.fade-in {
+  animation: pageRise 0.75s var(--ease-out) both;
+}
+
+@keyframes pageRise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-in {
+    animation: none;
+  }
+}

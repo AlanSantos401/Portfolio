@@ -1,0 +1,597 @@
+/* ---------- Seção Projetos: vitrine com carrossel vertical ---------- */
+
+.projects-page {
+  --showcase-h: clamp(440px, 70vh, 760px);
+  --item-gap: 10px;
+  justify-content: flex-start;
+  padding-top: calc(var(--header-h) + clamp(20px, 0.8vh, 10px));
+  padding-bottom: clamp(16px, 2.6vh, 28px);
+}
+
+/* ---------- Cabeçalho (textos originais, compactados para caber em 100vh) ---------- */
+
+.projects-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: clamp(14px, 2vw, 36px);
+  flex-wrap: wrap;
+}
+
+.projects-head__copy {
+  min-width: 0;
+  max-width: 860px;
+}
+
+.projects-page .page-title {
+  margin-top: 8px;
+  font-size: clamp(26px, 2.9vw, 42px);
+}
+
+.projects-page .page-lead {
+  margin-top: 8px;
+  max-width: 100%;
+  font-size: clamp(13px, 0.95vw, 15px);
+  line-height: 1.55;
+}
+
+.projects-head__github {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 4px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-dim);
+  white-space: nowrap;
+  transition:
+    color 0.2s ease,
+    gap 0.25s var(--ease-out);
+}
+
+.projects-head__github:hover {
+  gap: 11px;
+  color: var(--accent);
+}
+
+/* ---------- Vitrine: foto à esquerda + fila vertical à direita ---------- */
+
+.showcase {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(320px, 30%, 420px);
+  grid-template-rows: minmax(0, 1fr);
+  align-items: stretch;
+  gap: clamp(22px, 2.6vw, 44px);
+  height: var(--showcase-h);
+  margin-top: clamp(12px, 2vh, 22px);
+}
+
+/* ---------- Foto do projeto (moldura de navegador) ---------- */
+
+.showcase__media {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: end;
+  min-width: 0;
+  height: 100%;
+}
+
+.showcase__frame {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 85%;
+  height: 100%;
+  border: 1px solid var(--border-strong);
+  border-radius: clamp(16px, 1.8vw, 24px);
+  background: linear-gradient(180deg, #14141f, #0b0b16);
+  box-shadow:
+    0 40px 90px -50px rgba(0, 0, 0, 0.9),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  overflow: hidden;
+}
+
+
+.showcase__bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  height: clamp(32px, 4.4vh, 42px);
+  padding: 0 14px;
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.015));
+}
+
+
+.showcase__dots {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  display: flex;
+  gap: 7px;
+  transform: translateY(-50%);
+}
+
+.showcase__dots i {
+  display: block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ff5f57;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
+}
+
+.showcase__dots i:nth-child(2) {
+  background: #febc2e;
+}
+
+.showcase__dots i:nth-child(3) {
+  background: #28c840;
+}
+
+.showcase__url {
+  max-width: 62%;
+  padding: 5px 16px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--text-dim);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+
+.showcase__stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.showcase__shot {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.showcase__shot--active {
+  opacity: 1;
+}
+
+.showcase__stage::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(5, 5, 10, 0) 52%, rgba(5, 5, 10, 0.74) 100%);
+}
+
+.showcase__badge {
+  position: absolute;
+  left: 14px;
+  top: 14px;
+  z-index: 4;
+  padding: 6px 11px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  background: rgba(8, 8, 14, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: #f4f1ff;
+}
+
+.showcase__overlay {
+  position: absolute;
+  right: clamp(12px, 1.4vw, 20px);
+  bottom: clamp(12px, 1.6vh, 18px);
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.showcase__open {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: #f4f2ff;
+  box-shadow: 0 12px 30px -14px rgba(0, 0, 0, 0.85);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #14121f;
+  transition:
+    transform 0.25s var(--ease-out),
+    background-color 0.2s ease;
+}
+
+.showcase__open:hover {
+  transform: translateY(-2px);
+  background: #ffffff;
+}
+
+.showcase__site {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+  background: rgba(10, 10, 18, 0.55);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #f4f2ff;
+  transition:
+    transform 0.25s var(--ease-out),
+    background-color 0.2s ease;
+}
+
+.showcase__site:hover {
+  transform: translateY(-2px);
+  background: rgba(20, 20, 34, 0.82);
+}
+
+.showcase__open:focus-visible,
+.showcase__site:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ---------- Fila vertical (carrossel infinito) ---------- */
+
+.showcase__side {
+  min-width: 0;
+  height: 100%;
+}
+
+.showcase__viewport {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 11%, #000 89%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 11%, #000 89%, transparent 100%);
+}
+
+.showcase__track {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--item-gap);
+  will-change: transform;
+}
+
+.showcase__track > li {
+  flex: none;
+}
+
+.showcase__item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: clamp(13px, 1.6vh, 17px) clamp(16px, 1.5vw, 22px) clamp(15px, 1.9vh, 20px);
+  border: 1px solid transparent;
+  border-radius: 20px;
+  background: transparent;
+  text-align: left;
+  opacity: 0.74;
+  transition:
+    opacity 0.25s ease,
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.3s ease;
+}
+
+.showcase__item:hover {
+  opacity: 1;
+  background: var(--surface);
+}
+
+.showcase__item:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.showcase__item--active,
+.showcase__item--active:hover {
+  opacity: 1;
+  border-color: var(--border-strong);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.025));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 22px 48px -34px rgba(0, 0, 0, 0.9),
+    0 0 38px -18px color-mix(in srgb, var(--accent) 45%, transparent),
+    0 0 0 1px color-mix(in srgb, var(--accent) 10%, transparent);
+}
+
+
+
+.showcase__item-title {
+  font-family: var(--font-display);
+  font-size: clamp(16px, 1.32vw, 20px);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.showcase__item-desc {
+  margin-top: 5px;
+  font-size: clamp(13px, 1.02vw, 15px);
+  line-height: 1.45;
+  color: var(--text-dim);
+}
+
+.showcase__item-progress {
+  position: absolute;
+  left: clamp(16px, 1.5vw, 22px);
+  right: clamp(16px, 1.5vw, 22px);
+  bottom: 7px;
+  height: 2px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.09);
+  opacity: 0;
+  overflow: hidden;
+  transition: opacity 0.3s ease;
+}
+
+
+.showcase__item--active .showcase__item-progress {
+  opacity: 1;
+}
+
+.showcase__progress {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--accent-strong), var(--accent));
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+/* ---------- Telas mais baixas: compacta para caber em 100vh ---------- */
+
+@media (min-width: 901px) and (max-height: 740px) {
+  .projects-page {
+    --showcase-h: clamp(340px, 62vh, 500px);
+  }
+
+  .projects-page .page-title {
+    margin-top: 6px;
+    font-size: clamp(24px, 2.6vw, 34px);
+  }
+
+  .projects-page .page-lead {
+    margin-top: 6px;
+    font-size: 12.5px;
+  }
+
+  .showcase {
+    margin-top: 10px;
+  }
+
+  .showcase__item {
+    padding-top: 11px;
+    padding-bottom: 15px;
+  }
+
+  .showcase__item-title {
+    font-size: 16px;
+  }
+
+  .showcase__item-desc {
+    font-size: 13px;
+  }
+}
+
+/* ---------- Responsivo ---------- */
+
+@media (max-width: 900px) {
+  .projects-page {
+    --item-gap: 8px;
+    padding-top: calc(var(--header-h) + 14px);
+    padding-bottom: 24px;
+  }
+
+  .showcase {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    height: auto;
+    gap: 14px;
+    margin-top: 14px;
+  }
+
+  .showcase__media {
+    height: auto;
+  }
+
+  .showcase__frame {
+    width: 100%;
+    height: auto;
+  }
+
+  .showcase__bar {
+    height: 34px;
+  }
+
+  .showcase__stage {
+    flex: none;
+    aspect-ratio: 16 / 9;
+  }
+
+  /* Altura de 2 itens: no celular a fila mostra dois projetos por vez. */
+  .showcase__side {
+    height: 162px;
+  }
+
+  .showcase__viewport {
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 4%, #000 94%, transparent 100%);
+    mask-image: linear-gradient(180deg, transparent 0%, #000 4%, #000 94%, transparent 100%);
+  }
+
+  .showcase__item {
+    padding: 12px 16px 14px;
+  }
+
+  .showcase__item-title {
+    font-size: 16px;
+  }
+
+  .showcase__item-desc {
+    margin-top: 4px;
+    font-size: 12.5px;
+  }
+
+  .showcase__item-progress {
+    left: 16px;
+    right: 16px;
+    bottom: 6px;
+  }
+}
+
+@media (max-width: 600px) {
+  .projects-head {
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .projects-page .page-title {
+    margin-top: 6px;
+    font-size: clamp(23px, 6.6vw, 27px);
+  }
+
+  .projects-page .page-lead {
+    margin-top: 6px;
+    font-size: 12.5px;
+    line-height: 1.5;
+  }
+
+  /* No celular a quebra editorial vira quebra natural (economiza uma linha). */
+  .projects-page .page-lead br {
+    display: none;
+  }
+
+  .projects-head__github {
+    font-size: 12.5px;
+  }
+
+  .showcase__url {
+    max-width: 56%;
+  }
+
+  .showcase__overlay {
+    right: 10px;
+    bottom: 10px;
+    gap: 6px;
+  }
+
+  .showcase__open {
+    padding: 9px 13px;
+    font-size: 12.5px;
+  }
+
+  .showcase__site {
+    padding: 9px 11px;
+    font-size: 12.5px;
+  }
+}
+
+@media (max-width: 380px) {
+  .showcase__site-label {
+    display: none;
+  }
+}
+
+/* ---------- Celulares baixos: compacta ainda mais para caber em 100svh ---------- */
+
+@media (max-width: 900px) and (max-height: 730px) {
+  .projects-page {
+    padding-top: calc(var(--header-h) + 8px);
+    padding-bottom: 10px;
+  }
+
+  .projects-head {
+    gap: 6px;
+  }
+
+  .projects-page .page-title {
+    margin-top: 4px;
+    font-size: 22px;
+  }
+
+  .projects-page .page-lead {
+    margin-top: 4px;
+    font-size: 12px;
+    line-height: 1.45;
+  }
+
+  .showcase {
+    margin-top: 6px;
+    gap: 6px;
+  }
+
+  .showcase__bar {
+    height: 28px;
+  }
+
+  .showcase__side {
+    height: 162px;
+  }
+
+  .projects-head__github {
+    padding-bottom: 0;
+  }
+}
+
+/* Tablet retrato (768–900px): vitrine empilhada com fila alta (5–6 projetos visíveis). */
+@media (min-width: 768px) and (max-width: 900px) {
+  .showcase__side {
+    height: clamp(400px, 42vh, 500px);
+  }
+
+  .showcase__viewport {
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+    mask-image: linear-gradient(180deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+  }
+
+  .showcase__item {
+    padding: 14px 18px 16px;
+  }
+
+  .showcase__item-title {
+    font-size: 17px;
+  }
+
+  .showcase__item-desc {
+    font-size: 13px;
+  }
+
+  .showcase__item-progress {
+    left: 18px;
+    right: 18px;
+    bottom: 7px;
+  }
+}
