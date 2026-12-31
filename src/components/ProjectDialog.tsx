@@ -2,7 +2,6 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import type { Project, ProjectTech } from '../data/projects'
 import { asset } from '../lib/asset'
 import {
-  IconArrowLeft,
   IconCalendar,
   IconCheck,
   IconChevronLeft,
@@ -201,17 +200,8 @@ export function ProjectDialog({ project, onClose }: Props) {
 
           {/* Painel dividido em 3 divs em coluna: topo, conteúdo e rodapé */}
           <div className="project-dialog__panel">
-            {/* 1ª div: voltar para projetos + fechar */}
+            {/* 1ª div: fechar */}
             <div className="project-dialog__top">
-              <button
-                type="button"
-                className="project-dialog__back"
-                onClick={onClose}
-              >
-                <IconArrowLeft size={17} />
-                <span>Voltar para projetos</span>
-              </button>
-
               <button
                 type="button"
                 className="project-dialog__close"

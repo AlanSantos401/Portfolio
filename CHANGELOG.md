@@ -7,6 +7,29 @@ histórico de quem alterou e onde alterou.
 
 ---
 
+## 31/12/2026
+
+### Vitrine de projetos no celular
+- A fila vertical de projetos no celular passou a exibir **3 itens** em vez de 2
+  (`src/components/Projetos.css`: `.showcase__side` de `162px` para `240px` em
+  `max-width: 900px` e também no ajuste para telas baixas).
+- Alteração restrita ao mobile; desktop e tablet mantêm o comportamento anterior.
+
+### Modal de projeto no celular
+- Removido o botão **"Voltar para projetos"** de todas as telas; o modal agora usa apenas
+  o botão **X** para fechar (`src/components/ProjectDialog.tsx`,
+  `src/components/ProjectDialog.css`).
+- Removido o ícone `IconArrowLeft` de `src/components/Icons.tsx`, que ficou sem uso.
+- Painel do modal reposicionado no mobile: margem de `5dvh` no topo e `5dvh` embaixo
+  (espaçamento dividido igualmente), com o painel ocupando os 90% centrais da tela e
+  rolagem interna, evitando corte na parte inferior (`src/components/ProjectDialog.css`).
+- Rodapé do modal no celular corrigido: coluna única (`grid-template-columns: minmax(0, 1fr)`),
+  metadados em uma linha que cabe no painel e botões de ação empilhados em largura total,
+  ficando sempre visíveis enquanto o conteúdo central rola internamente.
+- Atualizado o `README.md` com a nova altura/quantidade de itens da fila no celular.
+
+---
+
 ## 30/12/2026
 
 ### Imagens convertidas para WebP

@@ -444,7 +444,7 @@
 
   /* Altura de 2 itens: no celular a fila mostra dois projetos por vez. */
   .showcase__side {
-    height: 162px;
+    height: 240px;
   }
 
   .showcase__viewport {
@@ -558,7 +558,7 @@
   }
 
   .showcase__side {
-    height: 162px;
+    height: 240px;
   }
 
   .projects-head__github {

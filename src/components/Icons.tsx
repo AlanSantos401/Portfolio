@@ -183,15 +183,6 @@ export function IconExternal(props: IconProps) {
   )
 }
 
-export function IconArrowLeft(props: IconProps) {
-  return (
-    <Svg {...props}>
-      <path d="M19.5 12h-15" />
-      <path d="m10.5 6-6 6 6 6" />
-    </Svg>
-  )
-}
-
 export function IconChevronLeft(props: IconProps) {
   return (
     <Svg {...props}>

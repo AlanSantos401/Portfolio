@@ -116,7 +116,7 @@ CHANGELOG.md               histórico datado das modificações do projeto
   leva o carrossel até ele; depois do último projeto a fila volta ao primeiro usando
   3 cópias da lista para o loop contínuo. Em `prefers-reduced-motion` o autoplay é
   desligado e as trocas são instantâneas. Em telas ≤ 900px a vitrine vira coluna única
-  (moldura em cima, fila embaixo). No celular (≤ 767px) a fila tem 162px e mostra 2
+  (moldura em cima, fila embaixo). No celular (≤ 767px) a fila tem 240px e mostra 3
   projetos com o ativo no topo; no tablet retrato (768–900px) ela cresce
   (`clamp(400px, 42vh, 500px)`) e centraliza o ativo como no desktop, exibindo 5–6
   projetos, com `--gutter` maior (mais respiro lateral) em `tokens.css`.
