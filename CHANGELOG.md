@@ -9,6 +9,21 @@ histórico de quem alterou e onde alterou.
 
 ## 31/12/2026
 
+### Imagens das galerias de projetos corrigidas para WebP real
+- Diagnóstico: 12 arquivos `_1`, `_2`, `_3` e `_4` em `public/assets/` estavam com a
+  extensão `.webp`, mas o conteúdo interno ainda era **PNG** (tinham de 1,6 MB a 2,1 MB
+  cada), deixando o carregamento das galerias lento.
+- Arquivos reconvertidos para WebP verdadeiro (qualidade 85, método 6), mantendo as
+  dimensões originais:
+  - `devcine_1.webp` a `devcine_4.webp`
+  - `estudando_com_fe_1.webp`, `_3.webp` e `_4.webp`
+  - `jogo-da-cobrinha_1.webp`, `_3.webp` e `_4.webp`
+  - `previsao-do-tempo_4.webp`
+  - `primeburguer_1.webp`
+- Resultado: os 12 arquivos caíram de ~20,93 MB para ~1,32 MB no total.
+- Todos os arquivos raster de `public/` foram verificados: agora são WebP válidos com a
+  extensão correta, sem necessidade de alteração no código dos projetos.
+
 ### Vitrine de projetos no celular
 - A fila vertical de projetos no celular passou a exibir **3 itens** em vez de 2
   (`src/components/Projetos.css`: `.showcase__side` de `162px` para `240px` em
